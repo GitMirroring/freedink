@@ -61,7 +61,7 @@
 /* For printing strings in process_talk */
 #include "gfx_fonts.h"
 
-static unsigned long mold;
+static unsigned int mold;
 
 /* Fills 'struct seth_joy sjoy' with the current keyboard and/or
    joystick state */

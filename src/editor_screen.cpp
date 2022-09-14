@@ -94,7 +94,7 @@ int load_screen_to(const char* path, const int num, struct editor_screen* screen
   char skipbuf[10000]; // more than any fseek we do
 
   FILE *f = NULL;
-  long holdme,lsize;
+  int holdme,lsize;
   f = paths_dmodfile_fopen(path, "rb");
   if (!f)
     {
@@ -208,7 +208,7 @@ void save_screen(const char* path, const int num)
   memset(skipbuf, 0, 10000);
 
   FILE *f = NULL;
-  long holdme,lsize;
+  int holdme,lsize;
 
   log_info("Saving screen data..");
   if (num > 0)

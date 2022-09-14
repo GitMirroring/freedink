@@ -55,13 +55,13 @@ struct global_function
 struct refinfo
 {
   char* name;
-  long location;
-  long current; // current offset
+  int location;
+  int current; // current offset
   int cur_line; // current line
   int cur_col;  // current column (position within ligne)
   int debug_line; // last parsed line (whereas cur_line == next-to-be-read)
   int level; // nested level
-  long end; // size of the text, == strlen(rbuf[i])
+  int end; // size of the text, == strlen(rbuf[i])
   int sprite; //if more than 0, it was spawned and is owned by a sprite, if 1000 doesn't die
   /*bool*/int skipnext;
   int onlevel;
@@ -113,7 +113,7 @@ extern int dinkc_execute_one_liner(char* line);
 extern void strip_beginning_spaces(char *str);
 extern /*bool*/int locate(int script, char* proc_lookup);
 extern /*bool*/int locate_goto(char* expr, int script);
-extern long decipher(char* variable, int script);
+extern int decipher(char* variable, int script);
 extern void decipher_string(char** line_p, int script);
 extern int add_callback(char name[20], int n1, int n2, int script);
 extern void kill_callback(int cb);

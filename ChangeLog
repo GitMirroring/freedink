@@ -1,3 +1,10 @@
+2022-09-14  Keiran Harcombe <kjh@gnu.org>
+
+	* dinkc.cpp, dinkc.h, editor_screen.cpp, fastfile,cpp,
+	game_engine.cpp, game_engine.h, live_sprite.h, update_frame.cpp:
+	Start branch 109.7
+	
+	
 2019-02-17  Sylvain Beucler <beuc@beuc.net>
 
 	* NEWS, README, configure.ac, debian/changelog, debian/control,

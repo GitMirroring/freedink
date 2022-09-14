@@ -88,7 +88,7 @@ int process_warp = 0;
 int process_downcycle = 0;
 int process_upcycle = 0;
 /* When the fadedown must finish: */
-unsigned long cycle_clock = 0;
+unsigned int cycle_clock = 0;
 /* What script to resume after fade: */
 int cycle_script = 0;
 

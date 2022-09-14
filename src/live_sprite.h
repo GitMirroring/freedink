@@ -42,13 +42,13 @@ struct sp
   int seq_orig,dir;
   int seq;
   int frame;
-  unsigned long delay;
+  unsigned int delay;
   int pseq;
   int pframe;
   
   bool active;
   int attrib;
-  unsigned long wait;
+  unsigned int wait;
   int timing;
   int skip;
   int skiptimer;
@@ -93,7 +93,7 @@ struct sp
   int follow;
   int nohit;
   /*BOOL*/int notouch;
-  unsigned long notouch_timer;
+  unsigned int notouch_timer;
   /*BOOL*/int flying;
   int touch_damage;
   int brain_parm;

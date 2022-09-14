@@ -75,7 +75,7 @@ extern int smooth_follow;
 extern int process_warp;
 extern int process_downcycle;
 extern int process_upcycle;
-extern unsigned long cycle_clock;
+extern unsigned int cycle_clock;
 extern int cycle_script;
 
 extern /*bool*/int screen_main_is_running;

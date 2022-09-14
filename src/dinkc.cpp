@@ -48,7 +48,7 @@
 #include "i18n.h"
 
 /* store current procedure arguments expanded values of type 'int' (see get_parms) */
-static long nlist[10];
+static int nlist[10];
 /* store current procedure arguments of type 'string' (idem) */
 static char* slist[10];
 char* cur_funcname = NULL;
@@ -69,9 +69,9 @@ struct call_back
   int type;
   char name[20];
   int offset;
-  long min, max;
+  int min, max;
   int lifespan;
-  unsigned long timer;
+  unsigned int timer;
 };
 static struct call_back callback[MAX_CALLBACKS];
 
@@ -600,7 +600,7 @@ int ts_lookup_var_local_global(char* variable, int scope) {
  * Expand 'variable' in the scope of 'script' and return the integer
  * value. Only used in function 'get_parms'.
  */
-long decipher(char* variable, int script)
+int decipher(char* variable, int script)
 {
   // Special vars: &current_sprite and &current_script
   if (compare(variable, "&current_sprite"))

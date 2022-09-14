@@ -3,6 +3,7 @@
 
  * Copyright (C) 2003  Shawn Betts
  * Copyright (C) 2003, 2004, 2007, 2009  Sylvain Beucler
+ * Copyright (C) 2022	Keiran Harcombe
 
  * This file is part of GNU FreeDink
 
@@ -50,14 +51,14 @@ extern void FastFileFini(void);
 
 struct FF_Entry
 {
-  unsigned long off;
+  unsigned int off;
   char name[13];
 };
 
 struct FF_Handle
 {
   int alive;
-  unsigned long pos, off, len;
+  unsigned int pos, off, len;
 };
 
 static struct FF_Entry *g_Entries = NULL;
@@ -85,7 +86,7 @@ unsigned char *g_MemMap = NULL;
 int
 FastFileInit(char *filename, int max_handles)
 {
-  unsigned long count = 0;
+  unsigned int count = 0;
   FastFileFini();
 
 #if _WIN32 | HAVE_MMAP
@@ -219,15 +220,15 @@ void *
 FastFileOpen(char *name)
 {
   struct FF_Handle *i;
-  long fCount;
-  long hCount;
+  int fCount;
+  int hCount;
 
   /* Check for the file, don't include directory */
-  for (fCount = 0; fCount < (long)g_numEntries - 1; fCount++)
+  for (fCount = 0; fCount < (int)g_numEntries - 1; fCount++)
     {
       if (strcasecmp(g_Entries[fCount].name, name) == 0)
 	{
-	  for (hCount = 0; hCount < (long)g_numHandles; hCount++)
+	  for (hCount = 0; hCount < (int)g_numHandles; hCount++)
 	    {
 	      i = &g_Handles[hCount];
 
@@ -238,7 +239,7 @@ FastFileOpen(char *name)
 		  i->pos = 0;
 		  /* Normal offset, tells where next the image bytes
 		     start */
-		  unsigned long next_off = g_Entries[fCount + 1].off;
+		  unsigned int next_off = g_Entries[fCount + 1].off;
 		  if (next_off == 0)
 		    /* Support badly generated dir.ff such as Mystery
 		       Island's (skip 1 empty entry) */

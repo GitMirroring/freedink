@@ -21,3 +21,5 @@ Previous contributions:
   resources) on game reload and restart
 
 - Stefan Dirsch: OpenSUSE packaging fixes and x86_64 tests/fixes
+
+- Drone1400 and ghostknight on Dinknetwork.com: suggesting that long be changed to int
